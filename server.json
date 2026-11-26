@@ -1,240 +1,35 @@
 {
   "_readme": [
-    "Tyms MI — official MCP Registry server.json drafts (refreshed 2026-11-09 from the",
-    "control-plane generated set; closes C8b: adds the coffee-prices-ug draft and",
-    "remotes[].supportedProtocolVersions on every draft).",
+    "Tyms MI — official MCP Registry server.json draft (rebranded 2026-11-26).",
     "The registry publishes ONE server per server.json; it has no multi-server publish.",
-    "Extract any element of `drafts` into its own server.json and run:",
+    "Extract the single element of `drafts` into its own server.json and run:",
     "  mcp-publisher validate server.json && mcp-publisher publish",
     "Namespace ai.tyms/* is DNS-authenticated at the tyms.ai apex (TXT in place;",
     "Ed25519 key staged at ~/.config/tyms/mcp-registry-ed25519.key on the devbox).",
-    "Hostname: drafts point at production mi-api.tyms.ai (verified live 2026-11-08:",
-    "all 13 /mcp/{domain}/{region} routes answer 401 + RFC 9728 resource_metadata).",
-    "2026-11-10: canonical mounts moved to /mcp/mi/{domain}/{region} and the unified",
-    "surface /mcp/mi shipped (tyms-mi-api PR #12); legacy /mcp/{domain}/{region}",
-    "paths 308-redirect. Draft URLs updated to the canonical mounts; an",
-    "ai.tyms/market-intelligence draft for the unified surface was added and is the",
-    "recommended listing. Publication remains on HOLD pending owner approval.",
-    "Descriptions are capped at 100 chars by the registry; all drafts comply (see _descriptionLengths).",
-    "supportedProtocolVersions matches what production serves: the 2026-11-08 deploy",
-    "(version c33e0a70, master f996a25 incl. v2 SDK 0acb012) ships 2025-03-26, 2025-06-18 and",
-    "2025-11-25 — verified live on all 12 routes 2026-11-08 (initialize + tools/list 163",
-    "tools titled; production pre-flight green). 2026-11-09 offline real-route contract snapshot: 168 tools titled; no deploy performed. Control-plane platform config, the three",
-    "rendered surfaces and this copy changed in one step (mcp-general-principles §9).",
+    "2026-11-26 owner decisions (locked): display name 'Africa Business Intelligence by",
+    "Tyms', Official Registry slug 'ai.tyms/africa-business-intelligence'. This draft",
+    "replaces the retired 'ai.tyms/market-intelligence' draft (never published; the",
+    "12 per-bundle drafts were deleted 2026-11-11, decision E2 — this unified listing",
+    "is the only one Tyms will publish).",
+    "URL (locked 2026-11-26): canonical endpoint is https://mi-api.tyms.ai/mcp/mi.",
+    "remotes[].url stays canonical (no query params).",
+    "Description: capped at 100 chars by the registry; the 2026-11-26 draft is 98 chars",
+    "(see _descriptionLengths). This closes the 101-char compliance bug that caused the",
+    "daily registry-draft:fail.",
+    "supportedProtocolVersions: production runs @modelcontextprotocol/server@2.4.0 and",
+    "advertises 2026-07-28 live on https://mi-api.tyms.ai/.well-known/mcp/server-card.json.",
     "websiteUrl carries venue=mcp-registry UTM attribution (playbook.md §0.3); registry",
     "remotes[].url stays canonical (no query params)."
   ],
   "_descriptionLengths": {
-    "ai.tyms/business-news-ke": 88,
-    "ai.tyms/business-news-rw": 89,
-    "ai.tyms/business-news-tz": 91,
-    "ai.tyms/business-news-ug": 89,
-    "ai.tyms/capital-deployment-africa": 88,
-    "ai.tyms/coffee-prices-ug": 91,
-    "ai.tyms/financial-markets-ke": 79,
-    "ai.tyms/financial-markets-ug": 79,
-    "ai.tyms/land-property-ug": 76,
-    "ai.tyms/logistics-ea": 83,
-    "ai.tyms/market-intelligence": 91,
-    "ai.tyms/mining-ug": 75,
-    "ai.tyms/procurement-ug": 84
+    "ai.tyms/africa-business-intelligence": 98
   },
   "drafts": [
     {
       "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/business-news-ke",
-      "title": "Tyms Business News — Kenya",
-      "description": "Curated Kenya business news from national sources, with verification status and coverage",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/business-news/ke",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/business-news-rw",
-      "title": "Tyms Business News — Rwanda",
-      "description": "Curated Rwanda business news from national sources, with verification status and coverage",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/business-news/rw",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/business-news-tz",
-      "title": "Tyms Business News — Tanzania",
-      "description": "Curated Tanzania business news from national sources, with verification status and coverage",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/business-news/tz",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/business-news-ug",
-      "title": "Tyms Business News — Uganda",
-      "description": "Curated Uganda business news from national sources, with verification status and coverage",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/business-news/ug",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/capital-deployment-africa",
-      "title": "Tyms Capital Deployment — Africa",
-      "description": "African capital deployment: projects, deals, commitments and reports with evidence links",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/capital-deployment/africa",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/coffee-prices-ug",
-      "title": "Tyms Coffee Prices — Uganda",
-      "description": "Uganda coffee prices: UCDA farmgate and export series, World Bank benchmarks, with coverage",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/coffee-prices/ug",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/financial-markets-ke",
-      "title": "Tyms Financial Markets — Kenya",
-      "description": "Kenya financial-market series: FX, yields and macro data with coverage metadata",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/financial-markets/ke",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/financial-markets-ug",
-      "title": "Tyms Financial Markets — Uganda",
-      "description": "Bank of Uganda FX rates, T-bills and money-market series with coverage metadata",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/financial-markets/ug",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/land-property-ug",
-      "title": "Tyms Land & Property — Uganda",
-      "description": "Uganda land and property: public notices, price indices and market snapshots",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/land-property/ug",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/logistics-ea",
-      "title": "Tyms Logistics — East Africa",
-      "description": "East Africa logistics: corridor KPIs, fuel prices, trade flows and policy documents",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/logistics/ea",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/market-intelligence",
-      "title": "Tyms Market Intelligence",
-      "description": "One MCP for every Tyms dataset: procurement, news, markets, logistics, mining, land, coffee",
+      "name": "ai.tyms/africa-business-intelligence",
+      "title": "Africa Business Intelligence by Tyms",
+      "description": "African business intelligence by Tyms: verified tenders, markets, news, fuel, trade & capital data",
       "version": "1.0.0",
       "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
       "remotes": [
@@ -244,45 +39,8 @@
           "supportedProtocolVersions": [
             "2025-03-26",
             "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/mining-ug",
-      "title": "Tyms Mining — Uganda",
-      "description": "Uganda mining licences and grant events with evidence and coverage tracking",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/mining/ug",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
-          ]
-        }
-      ]
-    },
-    {
-      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "name": "ai.tyms/procurement-ug",
-      "title": "Tyms Procurement — Uganda",
-      "description": "Uganda public procurement: notices, awards, contracts, buyers, suppliers, debarments",
-      "version": "1.0.0",
-      "websiteUrl": "https://mi-api.tyms.ai/demo?utm_source=mcp-registry&utm_medium=listing&utm_campaign=wave1&venue=mcp-registry",
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mi-api.tyms.ai/mcp/mi/procurement/ug",
-          "supportedProtocolVersions": [
-            "2025-03-26",
-            "2025-06-18",
-            "2025-11-25"
+            "2025-11-25",
+            "2026-07-28"
           ]
         }
       ]

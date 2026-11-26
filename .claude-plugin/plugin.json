@@ -1,7 +1,7 @@
 {
-  "name": "tyms-market-intelligence",
+  "name": "africa-business-intelligence",
   "version": "1.0.0",
-  "description": "Verified East Africa market intelligence for AI agents: business news, FX and T-bills, procurement, logistics, mining, land and coffee prices — one unified endpoint plus 12 per-dataset read-only MCP servers.",
+  "description": "African business intelligence by Tyms for AI agents: verified tenders, markets, news, fuel, trade and capital data — one unified endpoint plus 12 per-dataset read-only MCP servers.",
   "author": {
     "name": "Tyms",
     "url": "https://tyms.ai"
@@ -9,14 +9,15 @@
   "homepage": "https://mi-api.tyms.ai/demo?utm_source=anthropic&utm_medium=listing&utm_campaign=wave1&venue=anthropic",
   "license": "MIT",
   "keywords": [
-    "market-intelligence",
     "africa",
+    "business-intelligence",
+    "market-intelligence",
     "procurement",
     "finance",
     "news"
   ],
   "mcpServers": {
-    "tyms-market-intelligence": {
+    "africa-business-intelligence": {
       "type": "http",
       "url": "https://mi-api.tyms.ai/mcp/mi?venue=anthropic"
     },

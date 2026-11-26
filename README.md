@@ -1,6 +1,6 @@
-# [Tyms](https://tyms.ai) Market Intelligence — MCP servers
+# [Tyms](https://tyms.ai) — Africa Business Intelligence MCP server
 
-Tyms Market Intelligence is a family of hosted, read-only [MCP](https://modelcontextprotocol.io) servers — **one unified endpoint covering every dataset, plus 12 per-dataset bundles** — giving AI agents curated, verification-statused market data for East Africa — Uganda, Kenya, Tanzania, Rwanda, and pan-African capital flows. Every record carries a verification status, source attribution and evidence links, and every dataset answers honestly about its own coverage through dedicated coverage and change-feed tools.
+Africa Business Intelligence by Tyms is a hosted, read-only [MCP](https://modelcontextprotocol.io) server — **one unified endpoint covering every dataset, plus 12 per-dataset bundles** — giving AI agents verified, citation-backed business data for Africa: live across East Africa (Uganda, Kenya, Tanzania, Rwanda) and pan-African capital flows, and expanding continent-wide. Every record carries a verification status, source attribution and evidence links, and every dataset answers honestly about its own coverage through dedicated coverage and change-feed tools.
 
 ## Bundles
 
@@ -8,7 +8,7 @@ All endpoints are Streamable HTTP MCP servers. The **unified surface** `https://
 
 | Bundle | Endpoint | Tools | What it covers | Cursor |
 |---|---|---|---|---|
-| **Tyms Market Intelligence (unified)** | `https://mi-api.tyms.ai/mcp/mi` | 5 meta + dispatch | One MCP for every Tyms dataset: discovery (`list_datasets`, `describe_dataset`) plus `call_dataset_tool` dispatch into all bundles | [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-market-intelligence&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taT92ZW51ZT1naXRodWIifQ) |
+| **Africa Business Intelligence by Tyms (unified)** | `https://mi-api.tyms.ai/mcp/mi` | 5 meta + dispatch | African business intelligence by Tyms: verified tenders, markets, news, fuel, trade & capital data — discovery (`list_datasets`, `describe_dataset`) plus `call_dataset_tool` dispatch into all bundles | [Install in Cursor](https://cursor.com/en/install-mcp?name=africa-business-intelligence&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taT92ZW51ZT1naXRodWIifQ) |
 | Tyms Procurement — Uganda | `https://mi-api.tyms.ai/mcp/mi/procurement/ug` | 46 | Uganda public procurement: notices, awards, contracts, buyers, suppliers, debarments | [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-procurement-ug&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taS9wcm9jdXJlbWVudC91Zz92ZW51ZT1naXRodWIifQ) |
 | Tyms Business News — Uganda | `https://mi-api.tyms.ai/mcp/mi/business-news/ug` | 5 | Curated Uganda business news from national sources, with verification status and coverage | [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-business-news-ug&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taS9idXNpbmVzcy1uZXdzL3VnP3ZlbnVlPWdpdGh1YiJ9) |
 | Tyms Business News — Kenya | `https://mi-api.tyms.ai/mcp/mi/business-news/ke` | 5 | Curated Kenya business news from national sources, with verification status and coverage | [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-business-news-ke&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taS9idXNpbmVzcy1uZXdzL2tlP3ZlbnVlPWdpdGh1YiJ9) |
@@ -65,7 +65,7 @@ Use the **Install in Cursor** links in the table, or add a server manually in Cu
 gemini extensions install https://github.com/Intelligent-Tyms/tyms-mcp
 ```
 
-This installs all 12 servers from `gemini-extension.json`. OAuth is auto-discovered on first use.
+This installs all 13 servers (the unified server plus 12 per-dataset bundles) from `gemini-extension.json`. OAuth is auto-discovered on first use.
 
 ### Other MCP clients
 
@@ -86,7 +86,7 @@ Ten tried-and-tested example queries per bundle (what to ask, which tool serves 
 
 ## Registry metadata
 
-`server.json` holds the official MCP Registry drafts (`ai.tyms/*` namespace) for the 12 registry-listed bundles. This repo is a rendered copy — see [MAINTAINING.md](MAINTAINING.md) before editing.
+`server.json` holds the official MCP Registry draft (`ai.tyms/*` namespace) for the single listing — **`ai.tyms/africa-business-intelligence`**, "Africa Business Intelligence by Tyms" (owner decision 2026-11-26: one listing only, unified surface `/mcp/mi`). This repo is a rendered copy — see [MAINTAINING.md](MAINTAINING.md) before editing.
 
 ## License
 

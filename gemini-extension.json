@@ -1,12 +1,12 @@
 {
-  "name": "tyms-market-intelligence",
+  "name": "africa-business-intelligence",
   "version": "1.0.0",
-  "description": "Verified East Africa market intelligence for AI agents: news, markets, procurement, trade.",
+  "description": "African business intelligence by Tyms: verified tenders, markets, news, fuel, trade & capital data",
   "homepage": "https://mi-api.tyms.ai/demo?utm_source=gemini-cli&utm_medium=listing&utm_campaign=wave1&venue=gemini-cli",
   "mcpServers": {
-    "tyms-market-intelligence": {
+    "africa-business-intelligence": {
       "httpUrl": "https://mi-api.tyms.ai/mcp/mi?venue=gemini-cli",
-      "description": "One MCP for every Tyms dataset: procurement, news, markets, logistics, mining, land, coffee"
+      "description": "African business intelligence by Tyms: verified tenders, markets, news, fuel, trade & capital data"
     },
     "tyms-procurement-ug": {
       "httpUrl": "https://mi-api.tyms.ai/mcp/mi/procurement/ug?venue=gemini-cli",

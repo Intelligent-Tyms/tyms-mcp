@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "tyms-market-intelligence": {
+    "africa-business-intelligence": {
       "url": "https://mi-api.tyms.ai/mcp/mi?venue=cursor"
     },
     "tyms-procurement-ug": {

@@ -1,12 +1,13 @@
-# Tyms Market Intelligence — agent install guide
+# Africa Business Intelligence by Tyms — agent install guide
 
-Machine-readable install instructions for the Tyms Market Intelligence MCP servers (one unified endpoint plus 12 per-dataset bundles). If you are an AI agent installing these for a user, follow the steps for the user's client.
+Machine-readable install instructions for the Africa Business Intelligence MCP server by Tyms (one unified endpoint plus 12 per-dataset bundles). If you are an AI agent installing these for a user, follow the steps for the user's client.
 
 ## Facts
 
 - Transport: Streamable HTTP (remote MCP; nothing runs locally).
 - Endpoint grammar: `https://mi-api.tyms.ai/mcp/mi/{domain}/{region}`.
 - **Unified surface (recommended): `https://mi-api.tyms.ai/mcp/mi`** — one connection covering every dataset. Call `list_datasets` to enumerate datasets, `describe_dataset` for a tool catalogue, and `call_dataset_tool` to dispatch any dataset tool. Prefer this over installing 12 separate servers.
+- Coverage: live across East Africa (Uganda, Kenya, Tanzania, Rwanda) and pan-African capital flows — expanding continent-wide.
 - Auth: OAuth 2.0 (Tyms OAuth, issuer `https://auth.tyms.ai`). Unauthenticated calls return 401 with an RFC 9728 `WWW-Authenticate` challenge, so compliant clients discover and run the OAuth flow themselves. The user signs in once per client; a free tier is included.
 - All servers are read-only. Every tool is annotated with `readOnlyHint`/`destructiveHint`.
 
@@ -14,7 +15,7 @@ Machine-readable install instructions for the Tyms Market Intelligence MCP serve
 
 | Server name | URL | Coverage |
 |---|---|---|
-| **tyms-market-intelligence (unified)** | https://mi-api.tyms.ai/mcp/mi | One MCP for every Tyms dataset: procurement, news, markets, logistics, mining, land, coffee |
+| **africa-business-intelligence (unified)** | https://mi-api.tyms.ai/mcp/mi | African business intelligence by Tyms: verified tenders, markets, news, fuel, trade & capital data |
 | tyms-procurement-ug | https://mi-api.tyms.ai/mcp/mi/procurement/ug | Uganda public procurement: notices, awards, contracts, buyers, suppliers, debarments |
 | tyms-business-news-ug | https://mi-api.tyms.ai/mcp/mi/business-news/ug | Curated Uganda business news from national sources, with verification status and coverage |
 | tyms-business-news-ke | https://mi-api.tyms.ai/mcp/mi/business-news/ke | Curated Kenya business news from national sources, with verification status and coverage |
@@ -33,16 +34,16 @@ Machine-readable install instructions for the Tyms Market Intelligence MCP serve
 ### Claude (claude.ai, Desktop, Claude Code)
 
 1. Open connector settings and choose "Add custom connector".
-2. Paste one server URL from the table, e.g. `https://mi-api.tyms.ai/mcp/mi/procurement/ug`.
+2. Paste one server URL from the table, e.g. `https://mi-api.tyms.ai/mcp/mi`.
 3. Complete the Tyms OAuth sign-in when the browser opens.
-4. Repeat per bundle the user wants, then call `about_dataset` to confirm the connection.
+4. Call `about_dataset` (or `getting_started` on the unified surface) to confirm the connection.
 
 ### VS Code (`mcp.json`)
 
 ```json
 {
   "servers": {
-    "tyms-market-intelligence": { "type": "http", "url": "https://mi-api.tyms.ai/mcp/mi?venue=github" },
+    "africa-business-intelligence": { "type": "http", "url": "https://mi-api.tyms.ai/mcp/mi?venue=github" },
     "tyms-procurement-ug": { "type": "http", "url": "https://mi-api.tyms.ai/mcp/mi/procurement/ug?venue=github" },
     "tyms-business-news-ug": { "type": "http", "url": "https://mi-api.tyms.ai/mcp/mi/business-news/ug?venue=github" },
     "tyms-business-news-ke": { "type": "http", "url": "https://mi-api.tyms.ai/mcp/mi/business-news/ke?venue=github" },
@@ -64,7 +65,7 @@ Machine-readable install instructions for the Tyms Market Intelligence MCP serve
 One-click install deeplinks (checklist 1.5; config URLs carry `?venue=cursor`
 attribution — the README table's links carry `?venue=github` instead):
 
-- **Tyms Market Intelligence (unified): [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-market-intelligence&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taT92ZW51ZT1jdXJzb3IifQ)**
+- **Africa Business Intelligence by Tyms (unified): [Install in Cursor](https://cursor.com/en/install-mcp?name=africa-business-intelligence&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taT92ZW51ZT1jdXJzb3IifQ)**
 - Tyms Procurement — Uganda: [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-procurement-ug&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taS9wcm9jdXJlbWVudC91Zz92ZW51ZT1jdXJzb3IifQ)
 - Tyms Business News — Uganda: [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-business-news-ug&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taS9idXNpbmVzcy1uZXdzL3VnP3ZlbnVlPWN1cnNvciJ9)
 - Tyms Business News — Kenya: [Install in Cursor](https://cursor.com/en/install-mcp?name=tyms-business-news-ke&config=eyJ1cmwiOiJodHRwczovL21pLWFwaS50eW1zLmFpL21jcC9taS9idXNpbmVzcy1uZXdzL2tlP3ZlbnVlPWN1cnNvciJ9)
@@ -87,7 +88,7 @@ add any endpoint URL from the table above manually under Cursor's MCP settings.
 gemini extensions install https://github.com/Intelligent-Tyms/tyms-mcp
 ```
 
-The extension manifest (`gemini-extension.json` in this repo) registers all 12 servers via `httpUrl`; OAuth is auto-discovered.
+The extension manifest (`gemini-extension.json` in this repo) registers all 13 servers (the unified server plus 12 per-dataset bundles) via `httpUrl`; OAuth is auto-discovered.
 
 ### Cline / other generic clients
 

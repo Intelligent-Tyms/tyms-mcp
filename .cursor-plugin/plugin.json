@@ -1,8 +1,8 @@
 {
-  "name": "tyms-market-intelligence",
-  "displayName": "Tyms Market Intelligence",
+  "name": "africa-business-intelligence",
+  "displayName": "Africa Business Intelligence by Tyms",
   "version": "1.0.0",
-  "description": "Verified East Africa market intelligence: business news, financial markets, procurement, logistics, mining, land and coffee prices.",
+  "description": "African business intelligence by Tyms: verified tenders, markets, news, fuel, trade & capital data",
   "author": {
     "name": "Tyms",
     "url": "https://tyms.ai"
@@ -11,6 +11,7 @@
   "license": "MIT",
   "keywords": [
     "africa",
+    "business-intelligence",
     "east-africa",
     "uganda",
     "kenya",
