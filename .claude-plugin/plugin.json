@@ -1,7 +1,7 @@
 {
   "name": "africa-business-intelligence",
   "version": "1.0.0",
-  "description": "African business intelligence by Tyms for AI agents: verified tenders, markets, news, fuel, trade and capital data — one unified endpoint plus 12 per-dataset read-only MCP servers.",
+  "description": "African business intelligence by Tyms for AI agents: verified tenders, markets, news, fuel, trade and capital data — one unified read-only MCP endpoint.",
   "author": {
     "name": "Tyms",
     "url": "https://tyms.ai"
@@ -20,54 +20,6 @@
     "africa-business-intelligence": {
       "type": "http",
       "url": "https://mi-api.tyms.ai/mcp/mi?venue=anthropic"
-    },
-    "tyms-procurement-ug": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/procurement/ug?venue=anthropic"
-    },
-    "tyms-business-news-ug": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/business-news/ug?venue=anthropic"
-    },
-    "tyms-business-news-ke": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/business-news/ke?venue=anthropic"
-    },
-    "tyms-business-news-tz": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/business-news/tz?venue=anthropic"
-    },
-    "tyms-business-news-rw": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/business-news/rw?venue=anthropic"
-    },
-    "tyms-financial-markets-ug": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/financial-markets/ug?venue=anthropic"
-    },
-    "tyms-financial-markets-ke": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/financial-markets/ke?venue=anthropic"
-    },
-    "tyms-logistics-ea": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/logistics/ea?venue=anthropic"
-    },
-    "tyms-capital-deployment-africa": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/capital-deployment/africa?venue=anthropic"
-    },
-    "tyms-mining-ug": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/mining/ug?venue=anthropic"
-    },
-    "tyms-land-property-ug": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/land-property/ug?venue=anthropic"
-    },
-    "tyms-coffee-prices-ug": {
-      "type": "http",
-      "url": "https://mi-api.tyms.ai/mcp/mi/coffee-prices/ug?venue=anthropic"
     }
   }
 }
